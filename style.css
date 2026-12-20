@@ -409,6 +409,22 @@ html[data-theme="dark"] .license-note p, html[data-theme="dark"] .license-acknow
 .language-option strong { color: #313b47; font-size: 12px; }
 .language-option small { color: #85909c; font-size: 10px; }
 .language-screen > .language-help { margin-top: 18px; color: #939ca7; font-size: 10px; }
+.beta-warning {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid #bd821f;
+  border-radius: 12px;
+  color: #52340a;
+  background: #fff3db;
+  text-align: start;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.beta-warning h3 { margin: 0; font-size: 15px; }
+.beta-warning p { margin: 6px 0; }
+.beta-warning label { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; font-weight: 650; cursor: pointer; }
+.beta-warning input { flex: none; }
+html[data-theme="dark"] .beta-warning { color: #ffe4b0; background: #332610; }
 html[data-theme="dark"] .language-screen h2 { color: #edf2f8; }
 html[data-theme="dark"] .language-screen > p { color: #a7b2c1; }
 html[data-theme="dark"] .language-option { color: #dce5ef; background: rgba(36,43,56,.58); border-color: rgba(203,216,234,.16); }

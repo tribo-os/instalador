@@ -43,8 +43,22 @@ I18N['es-ES'].diskIntro='Tribo requiere un disco dedicado y no admite arranque d
 Object.assign(I18N['pt-BR'], {retryInstall:'Tentar novamente'});
 Object.assign(I18N['en-US'], {retryInstall:'Try again'});
 Object.assign(I18N['es-ES'], {retryInstall:'Reintentar'});
+Object.assign(I18N["en-US"], {
+  betaTitle: "Tribo OS Beta — experimental installation",
+  betaRisk: "Installation may erase partitions and files or make the computer unable to boot. A failure can cause data loss even if you choose to keep your files.",
+  betaBackup: "Back up your data to another device and use a separate disk for testing.",
+  betaAcknowledge: "I understand the risks and want to continue testing."
+});
+Object.assign(I18N["es-ES"], {
+  betaTitle: "Tribo OS Beta — instalación experimental",
+  betaRisk: "La instalación puede borrar particiones y archivos o impedir que el equipo arranque. Un fallo puede causar pérdida de datos incluso si eliges conservar tus archivos.",
+  betaBackup: "Haz una copia de seguridad en otro dispositivo y utiliza un disco separado para la prueba.",
+  betaAcknowledge: "Entiendo los riesgos y quiero continuar con la prueba."
+});
 const localeSelect = document.getElementById("language");
 const themeToggle = document.getElementById("themeToggle");
+const betaAcknowledge = document.getElementById("betaAcknowledge");
+betaAcknowledge.checked = false;
 let theme = localStorage.getItem("saciTheme") || "dark";
 let locale = localStorage.getItem("saciLocale") || "pt-BR";
 if (!I18N[locale]) locale = "pt-BR";
@@ -120,7 +134,7 @@ function updateButtons() {
   else if (step === 5) next.querySelector("span").textContent = t("navReview");
   else if (step === 6) next.querySelector("span").textContent = locale === "en-US" ? "Install now" : (locale === "es-ES" ? "Instalar ahora" : "Instalar agora");
   else next.querySelector("span").textContent = t("continueButton");
-  next.disabled = (step === 4 && liveInstall && !document.getElementById("targetDisk").value) || (step === 5 && !document.getElementById("licenseAcknowledge").checked) || (step === 6 && (!document.getElementById("acknowledge").checked ||
+  next.disabled = !betaAcknowledge.checked || (step === 4 && liveInstall && !document.getElementById("targetDisk").value) || (step === 5 && !document.getElementById("licenseAcknowledge").checked) || (step === 6 && (!document.getElementById("acknowledge").checked ||
     document.getElementById("confirmationText").value.trim().toLocaleUpperCase() !== requiredToken()));
   next.classList.toggle("destructive-action",step === 6 && diskMode !== "preserve");
   next.querySelector("b").textContent = "›";
@@ -232,6 +246,7 @@ document.querySelectorAll(".language-option").forEach(button => button.addEventL
 }));
 document.getElementById("backButton").addEventListener("click",() => setStep(step - 1));
 document.getElementById("nextButton").addEventListener("click",async () => {
+  if (!betaAcknowledge.checked) return;
   if (step === 3 && !validateUser()) return;
   if (step === 3 && location.port === '8000') {
     const val = id => document.getElementById(id).value.trim();
@@ -249,6 +264,7 @@ document.getElementById("nextButton").addEventListener("click",async () => {
   } else setStep(step + 1);
 });
 document.querySelectorAll('input[name="diskMode"],#keepSystem').forEach(el => el.addEventListener("change",() => updateDiskMode(true)));
+betaAcknowledge.addEventListener("change", updateButtons);
 document.getElementById("acknowledge").addEventListener("change",updateButtons);
 document.getElementById("licenseAcknowledge").addEventListener("change",updateButtons);
 document.getElementById("confirmationText").addEventListener("input",updateButtons);
@@ -538,6 +554,7 @@ setStep(0);
     setTimeout(observe, 1500);
   }
   let revision = -1;
+  let setupIndex = 0;
   const field = id => document.getElementById(id);
   const value = id => field(id).value.trim();
   field('retryInstall').onclick = event => {
@@ -548,11 +565,12 @@ setStep(0);
     field('confirmationText').value = '';
     retrying = true;
     phase = 0;
-    setStep(6);
+    setStep(betaAcknowledge.checked ? 6 : 0);
   };
   function render(state) {
     if (state.revision <= revision) return;
     revision = state.revision;
+    setupIndex = state.index;
     const config = state.configuration;
     if (config.language) { locale = config.language.locale; applyLanguage(); }
     if (config.location) syncLocation(config.location.timezone);
@@ -575,7 +593,7 @@ setStep(0);
       updateDiskMode(false);
     }
     field('licenseAcknowledge').checked = Boolean(config.licenses?.acknowledged);
-    if (!observed) setStep(state.index);
+    if (!observed) setStep(betaAcknowledge.checked || setupIndex >= 7 ? setupIndex : 0);
     labels();
   }
   render(first);
@@ -611,7 +629,11 @@ setStep(0);
   }, true);
   field('nextButton').addEventListener('click', async event => {
     event.stopImmediatePropagation();
-    if (step >= 7) return;
+    if (!betaAcknowledge.checked || step >= 7) return;
+    if (step === 0 && (retrying || setupIndex > 0)) {
+      setStep(retrying ? 6 : setupIndex);
+      return;
+    }
     if (step === 6) {
       if (pending || !field('acknowledge').checked || value('confirmationText').toLocaleUpperCase() !== requiredToken()) return;
       pending = true;

@@ -71,6 +71,12 @@
               <button class="language-option" type="button" data-locale="en-US" aria-pressed="false"><span>EN</span><strong>English</strong><small>United States</small></button>
               <button class="language-option" type="button" data-locale="es-ES" aria-pressed="false"><span>ES</span><strong>Español</strong><small>España</small></button>
             </div>
+            <section class="beta-warning" aria-labelledby="betaTitle">
+              <h3 id="betaTitle" data-i18n="betaTitle">Tribo OS Beta — instalação experimental</h3>
+              <p id="betaRisk" data-i18n="betaRisk">A instalação pode apagar partições e arquivos ou deixar o computador sem iniciar. Uma falha pode causar perda de dados mesmo se você escolher preservar arquivos.</p>
+              <p id="betaBackup" data-i18n="betaBackup">Faça backup em outro dispositivo e use um disco separado para o teste.</p>
+              <label><input id="betaAcknowledge" type="checkbox" autocomplete="off" aria-describedby="betaRisk betaBackup"> <span data-i18n="betaAcknowledge">Entendo os riscos e quero continuar com o teste.</span></label>
+            </section>
             <div id="remoteControls" hidden><label><input type="checkbox" id="remoteEnabled"> <span data-i18n="remote">Permitir instalação remota</span></label>
             <details id="remoteQR" hidden><summary data-i18n="scanAccess">Ler acesso pelo celular</summary><img width="236" height="236" alt="QR Code"></details>
             <pre id="remoteInfo" aria-live="polite"></pre></div><p class="language-help" data-i18n="languageHelp">Você poderá alterar essa escolha depois.</p>
@@ -336,7 +342,7 @@
         <footer class="navigation">
           <button class="back-button" id="backButton" type="button" data-i18n="backButton">Voltar</button>
           <div class="nav-spacer"></div>
-          <button class="primary-button" id="nextButton" type="button"><span data-i18n="continueButton">Continuar</span><b>›</b></button>
+          <button class="primary-button" id="nextButton" type="button" disabled><span data-i18n="continueButton">Continuar</span><b>›</b></button>
         </footer>
       </section>
     </div>

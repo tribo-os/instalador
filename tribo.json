@@ -3,7 +3,7 @@
   "uuid": "15c52f79-5abc-431d-8308-f307efd51053",
   "id": "tribo-os--15c52f795abc431d8308f307efd51053",
   "nome": "Assistente de instalação do Tribo OS",
-  "versao": "1.0.0",
+  "versao": "1.0.1",
   "categoria": "Sistema",
   "descricao": "Interface carregada pela mídia de instalação do Tribo OS.",
   "licenca": "BSD-2-Clause",
